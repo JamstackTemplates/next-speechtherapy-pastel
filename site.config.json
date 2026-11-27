@@ -1,9 +1,10 @@
 {
-  "name": "Jamstacks starter",
-  "description": "A neutral Next.js foundation for Jamstacks websites.",
-  "domain": "",
+  "name": "Lark & Lyric Speech Therapy",
+  "description": "Lark & Lyric is a speech therapy practice in Portland, Oregon for toddlers, children, teens and adults. See the age groups we serve, how assessments work, and how families and referrers can get in touch.",
+  "domain": "next-speechtherapy-pastel.jamstacks.net",
   "jamstacks": {
     "siteId": "",
     "cdnUrl": "https://cdn.jamstacks.net"
-  }
+  },
+  "timeZone": "America/Los_Angeles"
 }

@@ -1,0 +1,22 @@
+{
+  "templateId": "next-speechtherapy-pastel",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fullPage": false,
+  "captures": [
+    {
+      "mode": "light",
+      "sha256": "105eac06f565a639ea79f6bd471db897852c193c7fd4b0fadb33124b25ab342d",
+      "file": "jamstacks/home-light.jpg",
+      "bytes": 204036
+    },
+    {
+      "mode": "dark",
+      "sha256": "506ae87fa7c4c08cebe221c58cb9c19768b66b4f9bab2c9be14220af594b21cf",
+      "file": "jamstacks/home-dark.jpg",
+      "bytes": 199125
+    }
+  ]
+}

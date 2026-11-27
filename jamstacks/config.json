@@ -1,0 +1,19 @@
+{
+  "name": "Lark & Lyric Speech Therapy",
+  "description": "A pastel picture-book site for a speech therapy practice: age groups on flashcards, an assessment journey sung along a songbird stave, and a referral page for clinicians.",
+  "tech": "next",
+  "type": "speechtherapy",
+  "style": "pastel",
+  "internal": false,
+  "components": [
+    "support-form"
+  ],
+  "configFile": "site.config.json",
+  "screenshots": {
+    "light": "jamstacks/home-light.jpg",
+    "dark": "jamstacks/home-dark.jpg",
+    "theme": {
+      "strategy": "media"
+    }
+  }
+}

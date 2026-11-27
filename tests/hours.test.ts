@@ -1,31 +1,59 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DAYS, openingLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
+import { DAYS, formatClock, openingLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
 
-const hours: OpeningHours[] = DAYS.map(day => day === 'Monday' ? { day } : { day, opens: '09:00', closes: '17:00' });
-const at = (date: string, zone = 'America/New_York') => openingLabel(hours, zone, new Date(date));
-test('opening inclusive, closing exclusive; business zone wins over visitor zone', () => {
-  assert.equal(at('2026-11-17T13:59:00Z'), 'Closed · opens today at 09:00');
-  assert.equal(at('2026-11-17T14:00:00Z'), 'Open now · until 17:00');
-  assert.equal(at('2026-11-17T22:00:00Z'), 'Closed · opens Wednesday at 09:00');
-  assert.equal(at('2026-11-17T14:00:00Z', 'Asia/Tokyo'), 'Closed · opens Wednesday at 09:00');
+const zone = 'America/Los_Angeles';
+const clinicHours: OpeningHours[] = [
+  ...DAYS.slice(0, 3).map(day => ({ day, opens: '08:00', closes: '18:00' })),
+  { day: 'Thursday', opens: '08:00', closes: '19:00' },
+  { day: 'Friday', opens: '08:00', closes: '15:00' },
+  { day: 'Saturday', opens: '09:00', closes: '12:00' },
+  { day: 'Sunday' },
+];
+const at = (date: string, timeZone = zone) => openingLabel(clinicHours, timeZone, new Date(date));
+
+test('clinic opening is inclusive and Thursday, Friday and Saturday closing boundaries are exclusive', () => {
+  assert.equal(at('2026-11-19T15:59:00Z'), 'Phone lines closed · opens today 8am');
+  assert.equal(at('2026-11-19T16:00:00Z'), 'Phone lines open now · until 7pm');
+  assert.equal(at('2026-11-20T02:59:00Z'), 'Phone lines open now · until 7pm');
+  assert.equal(at('2026-11-20T03:00:00Z'), 'Phone lines closed · opens Fri 8am');
+  assert.equal(at('2026-11-20T23:00:00Z'), 'Phone lines closed · opens Sat 9am');
+  assert.equal(at('2026-11-21T20:00:00Z'), 'Phone lines closed · opens Mon 8am');
 });
-test('closed weekdays and week wrap find the next service', () => {
-  assert.equal(at('2026-11-16T18:00:00Z'), 'Closed · opens Tuesday at 09:00');
-  assert.equal(at('2026-11-15T23:00:00Z'), 'Closed · opens Tuesday at 09:00');
-  assert.equal(openingLabel(DAYS.map(day => ({ day })), 'UTC'), 'Closed · see opening hours');
+
+test('Sunday is closed and a schedule with no open days falls back to the clinic hours', () => {
+  assert.equal(at('2026-11-22T18:00:00Z'), 'Phone lines closed · opens Mon 8am');
+  assert.equal(openingLabel(DAYS.map(day => ({ day })), 'UTC'), 'Phone lines closed · see clinic hours');
 });
-test('missing/invalid zones stay neutral and DST changes preserve local service times', () => {
-  assert.equal(at('2026-11-17T14:00:00Z', ''), 'See opening hours');
-  assert.equal(at('2026-11-17T14:00:00Z', 'Mars/Base'), 'See opening hours');
-  assert.equal(at('2026-03-08T12:59:00Z'), 'Closed · opens today at 09:00');
-  assert.equal(at('2026-03-08T13:00:00Z'), 'Open now · until 17:00');
-  assert.equal(at('2026-11-01T13:59:00Z'), 'Closed · opens today at 09:00');
-  assert.equal(at('2026-11-01T14:00:00Z'), 'Open now · until 17:00');
+
+test('missing and invalid zones use the neutral label', () => {
+  assert.equal(at('2026-11-19T16:00:00Z', ''), 'Clinic hours');
+  assert.equal(at('2026-11-19T16:00:00Z', 'Mars/Base'), 'Clinic hours');
+  assert.equal(at('2026-11-19T16:00:00Z', 'Asia/Tokyo'), 'Phone lines closed · opens today 8am');
 });
-test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
+
+test('Pacific DST preserves the local opening across the March and November clock changes', () => {
+  assert.equal(at('2026-03-07T16:59:00Z'), 'Phone lines closed · opens today 9am');
+  assert.equal(at('2026-03-07T17:00:00Z'), 'Phone lines open now · until 12pm');
+  assert.equal(at('2026-03-08T09:59:00Z'), 'Phone lines closed · opens Mon 8am');
+  assert.equal(at('2026-03-08T10:00:00Z'), 'Phone lines closed · opens Mon 8am');
+  assert.equal(at('2026-03-09T14:59:00Z'), 'Phone lines closed · opens today 8am');
+  assert.equal(at('2026-03-09T15:00:00Z'), 'Phone lines open now · until 6pm');
+
+  assert.equal(at('2026-10-31T15:59:00Z'), 'Phone lines closed · opens today 9am');
+  assert.equal(at('2026-10-31T16:00:00Z'), 'Phone lines open now · until 12pm');
+  assert.equal(at('2026-11-01T08:59:00Z'), 'Phone lines closed · opens Mon 8am');
+  assert.equal(at('2026-11-01T09:00:00Z'), 'Phone lines closed · opens Mon 8am');
+  assert.equal(at('2026-11-02T15:59:00Z'), 'Phone lines closed · opens today 8am');
+  assert.equal(at('2026-11-02T16:00:00Z'), 'Phone lines open now · until 6pm');
+});
+
+test('invalid, incomplete and overnight intervals name the weekday to fix', () => {
+  const hours: OpeningHours[] = DAYS.map(day => day === 'Monday' ? { day } : { day, opens: '09:00', closes: '17:00' });
   assert.doesNotThrow(() => validateHours(hours));
   for (const opens of ['24:00', '9:00', '18:00']) assert.throws(() => validateHours(hours.map(x => x.day === 'Tuesday' ? { ...x, opens } : x)), /Tuesday/);
   assert.throws(() => validateHours(hours.slice(1)), /Monday/);
   assert.throws(() => validateHours(hours.map(x => x.day === 'Tuesday' ? { ...x, closes: undefined } : x)), /Tuesday/);
+  assert.equal(formatClock('00:00'), '12am');
+  assert.equal(formatClock('12:30'), '12:30pm');
 });

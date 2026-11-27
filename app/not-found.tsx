@@ -1,6 +1,26 @@
+import type { Metadata } from 'next';
+import { StaveLines, Vignette } from '../components/illustrations';
 import { SiteLink } from '../components/site-link';
+
+export const metadata: Metadata = {
+  title: 'That note flew off the page',
+  description: 'Find your way back to Lark & Lyric Speech Therapy.',
+  robots: { index: false },
+};
+
 export default function NotFound() {
-  return <section className="wrap py-20"><h1 className="text-4xl font-bold">Page not found</h1>
-    <p className="my-6 text-muted">Try the home page or get in touch.</p>
-    <SiteLink href="/" className="button">Go home</SiteLink></section>;
+  return <section className="bg-surface py-12 text-center sm:py-20">
+    <div className="wrap">
+      <Vignette kind="missing" className="mx-auto max-w-[29rem]" />
+      <h1 className="mx-auto mt-5 max-w-[18ch] text-[clamp(2.65rem,7vw,5.4rem)] tracking-[-.055em]">That note flew off the page.</h1>
+      <div className="stave mx-auto mt-9 max-w-2xl py-6">
+        <StaveLines />
+        <ul className="flex flex-wrap justify-center gap-3 sm:gap-7">
+          <li><SiteLink href="/" className="note-head">Home</SiteLink></li>
+          <li><SiteLink href="/ages/" className="note-head">Ages we see</SiteLink></li>
+          <li><SiteLink href="/contact/" className="note-head">Contact</SiteLink></li>
+        </ul>
+      </div>
+    </div>
+  </section>;
 }

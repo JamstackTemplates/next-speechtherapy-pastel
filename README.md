@@ -1,85 +1,81 @@
-# JamstackTemplates Next.js starter
+# Lark & Lyric Speech Therapy
 
-The shared starter for Next.js templates in the `JamstackTemplates` organization. Its canonical home is
-`JamstackTemplates/template-next`, alongside the templates generated from it.
-It is not a gallery design or a published demo. Business content is sample content. No application code
-in a website created from this template depends on the starter checkout or the portal repository.
+A static Next.js gallery template for a fictitious speech therapy practice in Portland, Oregon.
+It uses a picture-book spread, pastel flashcards and a musical stave to help families and
+referrers find care information.
 
-## Build your website
+## Local preview
 
-Start in the checkout of the repository GitHub created from `JamstackTemplates/template-next`. All
-starter files are already present. Local development requires Node 24 or later and npm.
+Use Node 24 or newer and npm. Run `npm ci`, then `npm run dev` for editing. To check the
+static site as visitors will see it, run `npm run check` and `npm start`.
 
-To build a new site, fill in `plan/PLAN.md`, then tell the coding agent **`Implement plan/PLAN.md`**.
-In Claude Code, `/write-plan <business description>` drafts the brief for you. For a gallery template,
-pass the table row: `/write-plan next-type-style | Business | Description | Form purpose`.
-After reviewing the finished site, run `/cleanup-plan` or delete `plan/` and `.claude/skills/` by hand
-to remove all initial build instructions.
-
-To preview locally, run `npm ci` and `npm run dev` from the repository root.
-
-## Pages
-
-| Route | Purpose |
+| Route | Content |
 | --- | --- |
-| `/` | Minimal content-driven home page and Organization JSON-LD |
-| `/contact/` | Hosted support form when configured; visible email alternative |
-| `/404.html` | Friendly static error page |
+| `/` | Age flashcards, first steps, concerns, therapists and studio details |
+| `/ages/` | Signs, sessions and availability for five age groups |
+| `/assessments/` | Journey, age-filterable fees, report timing and FAQ |
+| `/referrals/` | Referral guidance, privacy, wait times and contact details |
+| `/contact/` | Enquiry form when configured, plus phone, email, hours and message guidance |
+| `/404.html` | Missing-note illustration and links back to the site |
 
-## Make it yours
+## Edit the site
 
-| File | Owns |
+| File | What to change |
 | --- | --- |
-| `content/business.ts` | Shared business name, contact details and starter sample copy |
-| `app/page.tsx`, `app/<route>/page.tsx` | Page composition and editable copy such as headings and calls to action |
-| `content/menu.ts` or `content/services.ts` (add when needed) | Industry-specific typed collections |
-| `site.config.json` | Public name, description, hostname, optional timeZone and Jamstacks integration |
-| `app/tailwind.input.css` | Theme tokens, utility mappings and small shared styles |
-| `components/site-header.tsx`, `site-footer.tsx` | Replaceable navigation and visual shell |
-| `lib/structured-data.ts` | Schema type/properties derived from real content |
-| `app/sitemap.ts` | Public routes; update when adding a page |
+| `app/page.tsx` | Home headings, hero copy, call links and the three first-step captions |
+| `app/ages/page.tsx`, `app/assessments/page.tsx`, `app/referrals/page.tsx`, `app/contact/page.tsx` | Page introductions, headings, FAQs, checklists and calls to action |
+| `content/business.ts` | Public name, short wordmark, email, phone, studio directions, map landmark and weekly hours |
+| `content/ages.ts` | Age labels and ranges, flashcard words, signs, sessions, formats and availability |
+| `content/assessments.ts` | Concern areas, assessment names, applicable ages, fees, report times and six-step journey |
+| `content/team.ts` | Therapist details, languages, focus and whether they are accepting new clients |
+| `site.config.json` | Public name, metadata description, domain, IANA time zone and Jamstacks configuration |
+| `app/tailwind.input.css`, `components/illustrations.tsx`, `components/decor.tsx` | Light and dark palettes, typography, shared styles, the original SVG artwork and the decorative backdrops and section edges |
+| `public/hero-light.webp`, `public/hero-dark.webp` | The painted home hero and its identical moonlit twin for dark mode |
 
-Edit page copy in the route file, for example `<Hero.Heading>Seasonal flowers</Hero.Heading>`
-in `app/page.tsx` for the Home page. The backing
-component owns the styling and interactions. Use typed fields for data the site needs to look up or
-reuse. For example, change `business.email` to update Contact. Rename in `business.name` and
-`site.config.json.name`. Add a typed core-content file for frequent owner edits: a food menu should use
-the existing sections/items/price/availability model; changes such as sold out, seasonal or a new section
-should be data edits with actionable content tests. Do not add business content to configuration: the
-Jamstacks provisioner replaces that file wholesale, possibly adding `provisioningId`.
+For the most common edits:
 
-## Appearance and optional local-business features
+- **Availability.** Find the age by ID in `content/ages.ts`. To open preschool availability, set
+  `availability: 'open'` and remove `waitWeeks`. For a waitlist, set `availability: 'waitlist'`
+  and include a positive whole number of weeks. Use `availability: 'paused'` when enquiries for
+  that group are paused. The Home flashcard, Ages ribbon and Referrals wait time share this data.
+- **Therapist availability.** Set `acceptingNew` in `content/team.ts` to update the Home tag.
+- **Fees.** Edit `feeUsd` in `content/assessments.ts` to update the songsheet. Use whole USD.
+  The discovery call is free. Assessment fees must be between 100 and 1000.
+- **Hours.** Edit `opens` and `closes` for the weekday in `content/business.ts`. Enter local
+  `HH:MM` times and omit both fields for a closed day. Home, Contact, the footer and the
+  business schema use the same schedule. Status refreshes every minute in the browser.
+- **Practice name.** Update `business.name`, `business.wordmark` and `site.config.json.name`.
+  Update the description in both files and regenerate `public/og.png` if the branding changes.
 
-The starter uses system fonts, neutral Tailwind v4 tokens and the published `jamstacks` package's
-ThemeProvider, ThemeScript and DarkModeToggle. No font download or font licence file is needed for
-system fonts. Each designed template chooses and documents self-hosted font packages and their licences.
-Utilities live in components; colours originate in CSS tokens with light, automatic-dark and explicit-dark
-values plus `@theme inline` mappings. Keep the hosted form's primary fill dark enough for white text.
-Keyboard focus, reduced motion and print styles are included. The footer credit is yours to keep,
-reword or remove.
+Age ranges use an inclusive lower bound and an exclusive upper bound. Keep them contiguous and use
+`null` for the last upper bound. Preserve IDs when editing copy. Assessment, concern and therapist
+records refer to those IDs, and the Ages page uses them as its anchors. Page copy lives in JSX
+children in the route files, for example `<PageHead.Heading>Say hello</PageHead.Heading>`.
 
-For a business with visiting hours, add address/directions/hours to typed content, set the IANA `timeZone`
-in site.config.json and use optional `GoogleMap`, `TimeZoneNote` and `OpenBadge` components. GoogleMap
-accepts an address and descriptive title; map helpers need no key. `OpenBadge` accepts seven
-`OpeningHours` records, uses the business zone and refreshes each minute in the browser; static/no-JS
-output is neutral. Same-day intervals only: overnight hours fail validation and need a tested extension
-before use. The baseline home page does not load a map or assert opening hours.
+## Appearance and print
+
+DynaPuff and Atkinson Hyperlegible Next are self-hosted through the Fontsource variable font packages,
+both under the SIL Open Font License. The Jamstacks theme toggle starts from the device preference.
+The home hero is a painted picture-book spread in two matching versions: `public/hero-light.webp` by day and
+`public/hero-dark.webp`, the same scene by moonlight, for dark mode. The left of each image is plain paper
+(`#fbf5ee` and `#1b1726`) so the headline sits on it. If you replace them, keep both files 16:9 and the same
+size; `tests/hero-art.test.mjs` checks this. Other illustrations are SVG and follow both palettes. Printed pages retain the contact details,
+clinic hours and assessment table with ink on white. The map, navigation and decorative artwork
+are hidden in print.
 
 ## Public configuration
 
 ```json
 {
-  "name": "Business name",
-  "description": "Public description",
-  "domain": "next-business-minimal.jamstacks.net",
-  "timeZone": "America/New_York",
+  "name": "Lark & Lyric Speech Therapy",
+  "description": "Your public site description.",
+  "domain": "next-speechtherapy-pastel.jamstacks.net",
+  "timeZone": "America/Los_Angeles",
   "jamstacks": { "siteId": "", "cdnUrl": "https://cdn.jamstacks.net" }
 }
 ```
 
-The starter itself leaves domain/timeZone unset. Gallery templates use their folder name plus
-`.jamstacks.net`; customers replace the demo domain with their own. Do not invent canonical URLs when
-the deployed address is unknown.
+Set `domain` to your public hostname and `timeZone` to the zone that applies to the clinic hours.
 
 | Environment variable | Public build-time meaning |
 | --- | --- |
@@ -116,8 +112,8 @@ PAGES_BASE_PATH=/preview PAGES_BASE_URL=https://owner.github.io/preview npm run 
 npm start -- --base /preview --port 3000
 ```
 
-Tests cover config/provisioner compatibility, embed state, content rules, optional opening hours,
-and structured-data escaping. Typecheck uses Next's generated route types.
+Tests cover the provisioning contract, embed state, collection IDs and references, availability,
+fees, Pacific opening hours and DST, and structured-data escaping. Typecheck uses Next's generated route types.
 When changing the Contact integration, base paths or canonical URLs, check the exported HTML and
 sitemap. Verify both configured and unconfigured Contact with the corresponding build settings.
 Test light/dark at desktop and mobile widths, keyboard navigation, unknown routes, repeated Contact
@@ -150,17 +146,14 @@ through a running Next.js server. Do not put private credentials into CSP or rel
 `app/`, `components/`, `content/`, `lib/` and `types/` are the website. `scripts/` includes static
 preview and verification, `tests/` covers customer behavior, and `.github/` supplies deployment.
 `jamstacks/` is removable gallery-only source metadata. Ordinary builds, tests and Pages work after
-it is deleted. To publish a gallery template, create [its manifest](jamstacks/README.md) and capture
-genuine screenshots before running its separate publishing test:
+it is deleted. After changing the design, regenerate the gallery source captures from a fresh normal build and run
+the separate publishing test. The Jamstacks capture tool is needed only for this step.
 
 ```sh
 node /home/mythz/src/mythz/jamstacks.net/tools/template-screenshots/capture.mjs \
-  --template /path/to/next-type-style --modes light,dark --executable /usr/bin/chromium
+  --template "$PWD" --modes light,dark --height 1040 --executable /usr/bin/chromium
 node --test jamstacks/config.test.mjs
 ```
 
-Before publication: replace neutral content and shell; validate industry data/schema and all links;
-choose licensed fonts; verify both themes/base-path/embed states; create a neutral 1200×630 public/og.png
-from the finished design and wire metadata; replace the icon; generate gallery captures and validate;
-confirm domain/Pages settings and HTTPS; remove `plan/` and `.claude/skills/` after review. The website must not import or
-link the planning folder. No stock screenshot or OG image is supplied as if it were final.
+Before publishing this template to the gallery, review the rendered previews and social image,
+then remove `plan/` and `.claude/skills/` after the owner has reviewed the implementation.

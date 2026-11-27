@@ -23,9 +23,15 @@ export function validateHours(hours: readonly OpeningHours[]): void {
   }
   if (hours.length !== 7) throw new Error('hours: expected seven weekdays');
 }
+export function formatClock(value: string): string {
+  const hour = Number(value.slice(0, 2));
+  const minute = value.slice(3);
+  return `${hour % 12 || 12}${minute === '00' ? '' : `:${minute}`}${hour < 12 ? 'am' : 'pm'}`;
+}
+
 /** Browser callers supply the clock; build/static views never compute current availability. */
 export function openingLabel(hours: readonly OpeningHours[], timeZone: string, now = new Date()): string {
-  const fallback = 'See opening hours';
+  const fallback = 'Clinic hours';
   if (!timeZone) return fallback;
   validateHours(hours);
   let parts: Intl.DateTimeFormatPart[];
@@ -37,11 +43,11 @@ export function openingLabel(hours: readonly OpeningHours[], timeZone: string, n
   if (index < 0) return fallback;
   const current = Number(part('hour')) * 60 + Number(part('minute'));
   const today = hours.find(entry => entry.day === DAYS[index])!;
-  if (today.opens && today.closes && current >= minutes(today.opens) && current < minutes(today.closes)) return `Open now · until ${today.closes}`;
+  if (today.opens && today.closes && current >= minutes(today.opens) && current < minutes(today.closes)) return `Phone lines open now · until ${formatClock(today.closes)}`;
   for (let offset = 0; offset <= 7; offset++) {
     const day = DAYS[(index + offset) % 7];
     const entry = hours.find(value => value.day === day)!;
-    if (entry.opens && (offset > 0 || current < minutes(entry.opens))) return `Closed · opens ${offset === 0 ? 'today' : day} at ${entry.opens}`;
+    if (entry.opens && (offset > 0 || current < minutes(entry.opens))) return `Phone lines closed · opens ${offset === 0 ? 'today' : day.slice(0, 3)} ${formatClock(entry.opens)}`;
   }
-  return 'Closed · see opening hours';
+  return 'Phone lines closed · see clinic hours';
 }
