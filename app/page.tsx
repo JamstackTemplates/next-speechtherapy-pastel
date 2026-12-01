@@ -1,5 +1,5 @@
 import { ages } from '../content/ages';
-import { business } from '../content/business';
+import { business, headline } from '../content/business';
 import { ClinicHours, ContactLinks, PhoneStatus, StudioAddress } from '../components/business-details';
 import { LetterBackdrop, SkyBackdrop, StaveBackdrop } from '../components/decor';
 import { FlashcardFan } from '../components/flashcards';
@@ -21,13 +21,13 @@ export default function HomePage() {
   return <>
     <Hero>
       <Hero.Label>Speech therapy in Portland, Oregon</Hero.Label>
-      <Hero.Heading>Every voice<br /> finds its <em>song.</em></Hero.Heading>
-      <Hero.Introduction>Speech, language and stuttering therapy for toddlers to adults, two blocks from Pioneer Courthouse Square and by telehealth across Oregon.</Hero.Introduction>
+      <Hero.Heading headline={headline} />
+      <Hero.Introduction>{business.introduction}</Hero.Introduction>
       <div className="hero-actions mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 md:mt-6">
         <CallLink>Start with a free 15-minute call</CallLink>
         <SiteLink className="hero-referral text-link" href="/referrals/">I’m referring a client <span aria-hidden="true">→</span></SiteLink>
       </div>
-      <div className="hero-status mt-4 md:mt-5"><PhoneStatus /></div>
+      {business.hours.length > 0 && <div className="hero-status mt-4 md:mt-5"><PhoneStatus /></div>}
     </Hero>
 
     <div className="hero-index py-3">
@@ -98,17 +98,19 @@ export default function HomePage() {
     </section>
 
     <section className="wrap section-space" id="visit">
-      <SectionTitle>Visit the studio</SectionTitle>
-      <div className="mt-8 grid gap-9 md:grid-cols-[.8fr_1.2fr] lg:gap-14">
-        <div>
+      <SectionTitle>{business.mapAddress ? 'Visit the studio' : 'Get in touch'}</SectionTitle>
+      <div className={`mt-8 grid gap-9 ${business.hours.length > 0 ? 'md:grid-cols-[.8fr_1.2fr]' : ''} lg:gap-14`}>
+        {business.hours.length > 0 && <div>
           <SubTitle>Clinic hours</SubTitle>
           <div className="my-4"><PhoneStatus /></div>
           <ClinicHours />
-        </div>
+        </div>}
         <div className="grid content-start gap-4">
           <StudioAddress />
-          <GoogleMap address={business.location.mapAddress} title="Map of Pioneer Courthouse Square near the Lark & Lyric studio" className="print-hide" />
-          <a className="text-link w-fit print-hide" href={mapDirectionsUrl(business.location.mapAddress)}>Directions to Pioneer Courthouse Square</a>
+          {business.mapAddress && <>
+            <GoogleMap address={business.mapAddress} title={`Map showing ${business.name}`} className="print-hide" />
+            <a className="text-link w-fit print-hide" href={mapDirectionsUrl(business.mapAddress)}>Directions to Pioneer Courthouse Square</a>
+          </>}
           <ContactLinks />
         </div>
       </div>

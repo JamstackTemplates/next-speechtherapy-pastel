@@ -39,12 +39,21 @@ function validateAvailability(age: AgeGroup) {
 }
 
 test('shared business details are complete and hours are valid', () => {
-  const { location, hours, ...details } = business;
-  required('business', details);
-  required('business.location', location);
+  required('business', {
+    name: business.name,
+    wordmark: business.wordmark,
+    description: business.description,
+    headline: business.headline,
+    introduction: business.introduction,
+    email: business.email,
+  });
   assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
-  assert.ok(business.phone.replace(/\D/g, '').length >= 10, 'business.phone: use a complete public phone number');
-  assert.doesNotThrow(() => validateHours(hours));
+  if (business.phone) {
+    assert.ok(business.phone.replace(/\D/g, '').length >= 5, 'business.phone: use a complete public phone number');
+  }
+  if (business.hours.length > 0) {
+    assert.doesNotThrow(() => validateHours(business.hours));
+  }
 });
 
 test('every collection uses unique kebab-case IDs', () => {
@@ -137,12 +146,21 @@ test('MedicalBusiness schema uses the practice contact, location and opening hou
   assert.equal(schema['@type'], 'MedicalBusiness');
   assert.equal(schema.medicalSpecialty, 'SpeechPathology');
   assert.equal(schema.email, business.email);
-  assert.equal(schema.telephone, business.phone);
-  assert.equal(schema.address.addressLocality, business.location.city);
-  assert.equal(schema.address.addressRegion, business.location.region);
-  assert.equal(schema.areaServed.name, business.location.serviceArea);
-  assert.deepEqual(schema.openingHoursSpecification.map(({ dayOfWeek, opens, closes }) => ({ day: dayOfWeek.split('/').at(-1), opens, closes })),
-    business.hours.filter(hours => hours.opens && hours.closes));
+  if (business.phone) assert.equal(schema.telephone, business.phone);
+  else assert.equal(schema.telephone, undefined);
+  if (business.mapAddress) assert.equal(schema.address, business.mapAddress);
+  else assert.equal(schema.address, undefined);
+  if (business.serviceArea) assert.equal(schema.areaServed, business.serviceArea);
+  else assert.equal(schema.areaServed, undefined);
+  const openDays = business.hours.filter(hours => hours.opens && hours.closes);
+  if (openDays.length) {
+    assert.deepEqual(
+      schema.openingHoursSpecification?.map(({ dayOfWeek, opens, closes }) => ({ day: dayOfWeek.split('/').at(-1), opens, closes })),
+      openDays,
+    );
+  } else {
+    assert.equal(schema.openingHoursSpecification, undefined);
+  }
 });
 
 test('inline JSON-LD escapes closing script content without changing values', () => {

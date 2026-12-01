@@ -13,6 +13,40 @@ const heroArt = {
   '--hero-dark': `url("${asset('/hero-dark.webp')}")`,
 } as CSSProperties;
 
+function renderEmphasisedLine(line: string) {
+  const words = line.trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return null;
+  if (words.length === 1) return <em>{words[0]}</em>;
+  return <>{words.slice(0, -1).join(' ')} <em>{words[words.length - 1]}</em></>;
+}
+
+function HeroHeading({ headline, children }: { headline?: string; children?: ReactNode }) {
+  if (headline !== undefined) {
+    const trimmed = headline.trim();
+    const sentences = (trimmed.match(/[^.!?]+[.!?]*/g) ?? [trimmed])
+      .map(s => s.trim())
+      .filter(Boolean);
+
+    if (sentences.length >= 2) {
+      return <h1 className="hero-heading">
+        {sentences.slice(0, -1).join(' ')}<br /> {renderEmphasisedLine(sentences[sentences.length - 1])}
+      </h1>;
+    }
+
+    const words = trimmed.split(/\s+/).filter(Boolean);
+    if (words.length >= 4) {
+      const splitAt = Math.floor(words.length / 2);
+      return <h1 className="hero-heading">
+        {words.slice(0, splitAt).join(' ')}<br /> {renderEmphasisedLine(words.slice(splitAt).join(' '))}
+      </h1>;
+    }
+
+    return <h1 className="hero-heading">{renderEmphasisedLine(trimmed)}</h1>;
+  }
+
+  return <h1 className="hero-heading">{children}</h1>;
+}
+
 // The hero is a painted picture-book spread: public/hero-light.webp by day and its identical
 // moonlit twin public/hero-dark.webp in dark mode. The left of each image is plain paper for the copy.
 export const Hero = Object.assign(function Hero({ children }: Copy) {
@@ -25,7 +59,7 @@ export const Hero = Object.assign(function Hero({ children }: Copy) {
   </section>;
 }, {
   Label: function Label({ children }: Copy) { return <p className="eyebrow mb-4 text-accent-ink">{children}</p>; },
-  Heading: function Heading({ children }: Copy) { return <h1 className="hero-heading">{children}</h1>; },
+  Heading: HeroHeading,
   Introduction: function Introduction({ children }: Copy) {
     return <p className="hero-intro mt-5 max-w-[27rem] text-lg leading-snug text-muted md:text-[1.22rem]">{children}</p>;
   },

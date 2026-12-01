@@ -1,0 +1,29 @@
+{
+  "domain": "clover-finche.example",
+  "values": {
+    "name": "Clover & Finché Speech Therapy",
+    "timeZone": "Europe/London",
+    "description": "Clover & Finché is a speech and language clinic in Bristol for toddlers, children, teens and adults. Explore the age groups we support, how assessments work, and how families or clinicians can reach us.",
+    "headline": "Warm support. Clearer words.",
+    "introduction": "Playful speech, language and fluency therapy for children, teens and adults in Clifton Village and via online sessions across Somerset.",
+    "email": "clinic@clover-finche.example",
+    "phone": "+44 117 555 0182",
+    "serviceArea": "Somerset",
+    "address": {
+      "streetAddress": "18 Regent Street, Clifton",
+      "addressLocality": "Bristol",
+      "addressRegion": "",
+      "postalCode": "BS8 4HG",
+      "addressCountry": "GB"
+    },
+    "hours": {
+      "monday": "09:00–17:30",
+      "tuesday": "09:00–17:30",
+      "wednesday": "09:00–18:30",
+      "thursday": "09:00–17:30",
+      "friday": "09:00–16:00",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}

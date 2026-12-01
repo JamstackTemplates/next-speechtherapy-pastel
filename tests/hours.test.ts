@@ -1,16 +1,18 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DAYS, formatClock, openingLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
+import { DAYS, formatClock, openingLabel, parseOpeningHours, validateHours, type OpeningHours } from '../lib/hours.ts';
 
 const zone = 'America/Los_Angeles';
-const clinicHours: OpeningHours[] = [
-  ...DAYS.slice(0, 3).map(day => ({ day, opens: '08:00', closes: '18:00' })),
-  { day: 'Thursday', opens: '08:00', closes: '19:00' },
-  { day: 'Friday', opens: '08:00', closes: '15:00' },
-  { day: 'Saturday', opens: '09:00', closes: '12:00' },
-  { day: 'Sunday' },
-];
+const clinicHours: OpeningHours[] = parseOpeningHours('Mo-We 08:00–18:00; Th 08:00–19:00; Fr 08:00–15:00; Sa 09:00–12:00');
 const at = (date: string, timeZone = zone) => openingLabel(clinicHours, timeZone, new Date(date));
+
+test('parseOpeningHours parses schedule strings and handles blank schedules', () => {
+  assert.deepEqual(parseOpeningHours(''), []);
+  assert.equal(openingLabel([], zone), 'Clinic hours');
+  assert.equal(clinicHours.length, 7);
+  assert.equal(clinicHours[6].opens, undefined);
+  assert.deepEqual(clinicHours[3], { day: 'Thursday', opens: '08:00', closes: '19:00' });
+});
 
 test('clinic opening is inclusive and Thursday, Friday and Saturday closing boundaries are exclusive', () => {
   assert.equal(at('2026-11-19T15:59:00Z'), 'Phone lines closed · opens today 8am');

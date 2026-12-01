@@ -10,7 +10,7 @@ export function pageMetadata(path: string, description: string, title?: string):
     url: `${site.url}/og.png`,
     width: 1200,
     height: 630,
-    alt: 'Lark & Lyric. Speech therapy from first words to fresh starts.',
+    alt: `${business.wordmark}. Speech therapy from first words to fresh starts.`,
   }] : undefined;
   return {
     title,

@@ -2,13 +2,16 @@ import { business } from '../content/business';
 import { formatClock } from '../lib/hours';
 import { Icon } from './illustrations';
 import { OpenBadge } from './open-badge';
+import { studioAddress } from './practice-details';
 import { TimeZoneNote } from './time-zone-note';
 
 export function PhoneStatus() {
+  if (!business.hours.length) return null;
   return <span className="pill"><Icon kind="clock" /><OpenBadge hours={business.hours} /></span>;
 }
 
 export function ClinicHours({ compact = false }: { compact?: boolean }) {
+  if (!business.hours.length) return null;
   return <div>
     <table className={`w-full text-left tabular-nums ${compact ? 'text-sm' : 'songsheet'}`}>
       <caption className="sr-only">Weekly clinic hours</caption>
@@ -32,9 +35,9 @@ export function ContactLinks() {
 }
 
 export function StudioAddress() {
-  const { directions, city, region, postalCode } = business.location;
+  if (!studioAddress) return null;
   return <address className="flex items-start gap-2 not-italic">
     <Icon kind="pin" className="mt-0.5" />
-    <span>{directions}<br />{city}, {region} {postalCode}</span>
+    {studioAddress}
   </address>;
 }

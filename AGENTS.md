@@ -17,7 +17,7 @@ The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cle
 
 ## Structure and content
 
-`content/business.ts` holds the practice name, contact, studio details and hours.
+`content/business.ts` holds the setup literals (`headline`, `introduction`, `publicEmail`, `publicPhone`, `serviceArea`, `mapAddress`, `openingSchedule`) and shared practice details, while `components/practice-details.tsx` holds the formatted studio address block (`studioAddress`).
 `content/ages.ts` owns age groups, formats and availability for Home, Ages and Referrals.
 `content/assessments.ts` owns concern areas, fees, report turnaround and the six-step journey.
 `content/team.ts` owns therapist details and their accepting-new status. When building a

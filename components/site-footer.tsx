@@ -15,11 +15,13 @@ export function SiteFooter() {
           <Wordmark />
           <StudioAddress />
           <ContactLinks />
-          <p>Telehealth for clients anywhere in {business.location.serviceArea}.</p>
+          {business.serviceArea && <p>Telehealth for clients anywhere in {business.serviceArea}.</p>}
         </div>
         <div>
           <h2 className="mb-3 text-xl">Clinic hours</h2>
-          <ClinicHours compact />
+          {business.hours.length > 0
+            ? <ClinicHours compact />
+            : <p className="text-sm text-muted">By appointment.</p>}
         </div>
         <nav aria-label="Footer">
           <h2 className="mb-3 text-xl">Explore</h2>

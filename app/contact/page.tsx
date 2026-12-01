@@ -28,11 +28,13 @@ export default function ContactPage() {
         <p className="mt-6 rounded-ui border border-[var(--rule)] bg-butter p-4">{hosted ? 'This form' : 'Email'} isn’t monitored out of hours and isn’t for urgent medical concerns. In an emergency, call 911.</p>
       </div>
       <div className="min-w-0">
-        <SectionTitle>Email and phone</SectionTitle>
+        <SectionTitle>{business.phone ? 'Email and phone' : 'Email'}</SectionTitle>
         <div className="my-4"><ContactLinks /></div>
-        <SubTitle>Clinic hours</SubTitle>
-        <div className="my-4"><PhoneStatus /></div>
-        <ClinicHours compact />
+        {business.hours.length > 0 && <>
+          <SubTitle>Clinic hours</SubTitle>
+          <div className="my-4"><PhoneStatus /></div>
+          <ClinicHours compact />
+        </>}
         <section className="mt-8">
           <SectionTitle>Useful to include</SectionTitle>
           <div className="mt-4 grid gap-4">

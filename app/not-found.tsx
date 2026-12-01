@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import { business } from '../content/business';
 import { StaveLines, Vignette } from '../components/illustrations';
 import { SiteLink } from '../components/site-link';
 
 export const metadata: Metadata = {
   title: 'That note flew off the page',
-  description: 'Find your way back to Lark & Lyric Speech Therapy.',
+  description: `Find your way back to ${business.name}.`,
   robots: { index: false },
 };
 

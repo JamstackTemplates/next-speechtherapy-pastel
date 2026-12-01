@@ -3,6 +3,13 @@ import { absoluteUrl } from './paths.ts';
 
 export function businessStructuredData() {
   const url = absoluteUrl('/');
+  const openingHoursSpecification = business.hours.flatMap(({ day, opens, closes }) => opens && closes ? [{
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: `https://schema.org/${day}`,
+    opens,
+    closes,
+  }] : []);
+
   return {
     '@context': 'https://schema.org',
     '@type': 'MedicalBusiness',
@@ -12,20 +19,9 @@ export function businessStructuredData() {
     email: business.email,
     ...(business.phone ? { telephone: business.phone } : {}),
     ...(url ? { url } : {}),
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: business.location.city,
-      addressRegion: business.location.region,
-      postalCode: business.location.postalCode,
-      addressCountry: 'US',
-    },
-    areaServed: { '@type': 'State', name: business.location.serviceArea },
-    openingHoursSpecification: business.hours.flatMap(({ day, opens, closes }) => opens && closes ? [{
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: `https://schema.org/${day}`,
-      opens,
-      closes,
-    }] : []),
+    ...(business.mapAddress ? { address: business.mapAddress } : {}),
+    ...(business.serviceArea ? { areaServed: business.serviceArea } : {}),
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
   };
 }
 

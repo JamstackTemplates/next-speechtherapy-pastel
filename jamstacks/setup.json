@@ -1,0 +1,490 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Website title",
+        "maxLength": 100
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120,
+        "description": "The main display headline on the homepage."
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce your practice in your own words.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "serviceArea": {
+        "type": "string",
+        "title": "Service area",
+        "maxLength": 100,
+        "description": "The state or region you serve by telehealth, such as Oregon."
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Physical address",
+        "description": "Shown on the public website and used for Google Maps.",
+        "additionalProperties": false,
+        "properties": {
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 150,
+            "ui": {
+              "autocomplete": "street-address"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "Region",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode",
+            "maxLength": 30,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "US"
+            }
+          }
+        },
+        "required": [
+          "streetAddress",
+          "addressLocality",
+          "addressCountry"
+        ]
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Clinic hours",
+        "description": "Use 24-hour times such as 08:00–18:00. Leave a day blank if you’re closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "08:00–18:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "08:00–18:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "08:00–18:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "08:00–19:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "08:00–15:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–12:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–12:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "app/ages/page.tsx": "db64a466c28443209d82863fb5848ee1b084b1b6157c92c706a858c9429dd21f",
+    "app/assessments/page.tsx": "fffd6fdf59c292b056583247c833b8f45a46c2623ba580aa11ae94759edd50c8",
+    "app/contact/page.tsx": "95da2ac1e9caf0ab7f5fa2096609f1e8e0cf823b65223f47ac7b8e792539bd12",
+    "app/page.tsx": "ea7bc9deb33b1f079c30f36e07dc9f712af2444638369379f0b1358d066e8aeb",
+    "components/practice-details.tsx": "90d70a667012cc3077e24fdb544d610b7e7c72105446de815cbb6712a6c20ddd",
+    "components/site-footer.tsx": "6c280dddaf42223845c244a7a8edf7b58b99f435f9c7c60258551e8ddb3b6965",
+    "content/business.ts": "fd1764fdc7283df38e95063751157036beb70b02f11795913a581625ab7f09a6",
+    "site.config.json": "0b9d52317d7fe0d8f55796043f7eb9f2a504127afcf6b4f0810b7f493a8a3a39"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Every voice finds its song.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Speech, language and stuttering therapy for toddlers to adults, two blocks from Pioneer Courthouse Square and by telehealth across Oregon.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"hello@larkandlyric.example\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"(503) 555-0148\"",
+      "format": "tsValue"
+    },
+    "serviceArea": {
+      "file": "content/business.ts",
+      "find": "\"Oregon\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"Pioneer Courthouse Square, Portland, OR, 97205, US\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<street>.+), (?<city>[^,]+), (?<region>[^,]+), (?<postal>[^,]+), (?<country>[A-Z]{2})",
+        "fields": {
+          "streetAddress": "street",
+          "addressLocality": "city",
+          "addressRegion": "region",
+          "postalCode": "postal",
+          "addressCountry": "country"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.streetAddress",
+              "address.addressLocality",
+              "address.addressRegion",
+              "address.postalCode",
+              "address.addressCountry"
+            ],
+            "separator": ", "
+          }
+        ]
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Mo-We 08:00–18:00; Th 08:00–19:00; Fr 08:00–15:00; Sa 09:00–12:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Mo-We (?<early>[^;]+); Th (?<thursday>[^;]+); Fr (?<friday>[^;]+); Sa (?<saturday>[^;]+)",
+        "fields": {
+          "monday": "early",
+          "tuesday": "early",
+          "wednesday": "early",
+          "thursday": "thursday",
+          "friday": "friday",
+          "saturday": "saturday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    }
+  },
+  "textReplacements": [
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "content/business.ts",
+      "find": "\"Speech, language and stuttering therapy for toddlers to adults, two blocks from Pioneer Courthouse Square and by telehealth across Oregon.\"",
+      "format": "tsValue",
+      "replace": "Speech, language and stuttering therapy for toddlers to adults, in person and by telehealth."
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/page.tsx",
+      "find": "Speech therapy in Portland, Oregon",
+      "format": "jsxText",
+      "project": {
+        "parts": [
+          "Speech therapy in ",
+          {
+            "fields": [
+              "address.addressLocality",
+              "address.addressRegion"
+            ],
+            "separator": ", "
+          }
+        ],
+        "unlessEmpty": [
+          "address.addressLocality"
+        ],
+        "empty": "Speech therapy"
+      }
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/page.tsx",
+      "find": "Directions to Pioneer Courthouse Square",
+      "replace": "Get directions"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/practice-details.tsx",
+      "find": "(\n  <AddressBlock>\n    <AddressLine>Second-floor studio two blocks from Pioneer Courthouse Square</AddressLine>\n    <AddressLine>Portland, OR 97205</AddressLine>\n  </AddressBlock>\n)",
+      "project": {
+        "parts": [
+          "(\n  <AddressBlock>\n    <AddressLine>",
+          {
+            "fields": [
+              "address.streetAddress"
+            ]
+          },
+          "</AddressLine>\n    <AddressLine>",
+          {
+            "fields": [
+              "address.addressLocality",
+              "address.addressRegion",
+              "address.postalCode"
+            ],
+            "separator": " "
+          },
+          "</AddressLine>\n  </AddressBlock>\n)"
+        ],
+        "unlessEmpty": [
+          "address.streetAddress"
+        ],
+        "empty": "null"
+      }
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/ages/page.tsx",
+      "find": "in our Portland studio and by telehealth across Oregon",
+      "format": "jsxText",
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.addressLocality"
+            ],
+            "prefix": "in our ",
+            "suffix": " studio"
+          },
+          {
+            "fields": [
+              "serviceArea"
+            ],
+            "prefix": "by telehealth across "
+          }
+        ],
+        "separator": " and ",
+        "empty": "in person and by telehealth"
+      }
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/assessments/page.tsx",
+      "find": "for clients in Oregon",
+      "format": "jsxText",
+      "fromField": "serviceArea",
+      "prefix": "for clients in ",
+      "empty": "for eligible clients"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/contact/page.tsx",
+      "find": "call 911",
+      "replace": "call your local emergency number"
+    },
+    {
+      "whenChanged": [
+        "name"
+      ],
+      "file": "components/site-footer.tsx",
+      "find": "Fictitious practice for the Jamstacks gallery.",
+      "format": "jsxText",
+      "fromField": "name"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/site-footer.tsx",
+      "find": "call 911",
+      "replace": "call your local emergency number"
+    }
+  ]
+}
